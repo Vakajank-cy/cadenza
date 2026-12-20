@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 set(APP_NAME "Cadenza" CACHE STRING "Product name")
-project(Cadenza VERSION 1.3.0 LANGUAGES C CXX)
+project(Cadenza VERSION 1.4.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(APPLE)
@@ -42,7 +42,7 @@ juce_generate_juce_header(Cadenza)
 
 # Instrument samples (CC0, VSCO-2 CE) built into the app and unpacked on first use
 file(GLOB CADENZA_SOUNDS CONFIGURE_DEPENDS Resources/Sounds/*.ogg)
-juce_add_binary_data(CadenzaSounds HEADER_NAME CadenzaSounds.h NAMESPACE CadenzaSounds SOURCES ${CADENZA_SOUNDS} Resources/Lang/lt.txt)
+juce_add_binary_data(CadenzaSounds HEADER_NAME CadenzaSounds.h NAMESPACE CadenzaSounds SOURCES ${CADENZA_SOUNDS} Resources/Lang/lt.txt Resources/Lang/ru.txt)
 set_target_properties(CadenzaSounds PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS Source/*.cpp Source/*.h)

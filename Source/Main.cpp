@@ -326,7 +326,7 @@ public:
                 auto& props = session.engine.getPropertyStorage().getPropertiesFile();
                 auto cur = props.getValue ("cadenzaLanguage", "auto");
                 PopupMenu langs;
-                for (auto [id, name] : { std::pair { "auto", "Automatic" }, { "en", "English" }, { "lt", "Lietuvi\xc5\xb3" } })
+                for (auto [id, name] : { std::pair { "auto", "Automatic" }, { "en", "English" }, { "lt", "Lietuvi\xc5\xb3" }, { "ru", "\xd0\xa0\xd1\x83\xd1\x81\xd1\x81\xd0\xba\xd0\xb8\xd0\xb9" } })
                     langs.addItem (String (id) == "auto" ? TRANS (name) : String::fromUTF8 (name), true, cur == id, [&props, id = String (id)]
                     {
                         props.setValue ("cadenzaLanguage", id);
@@ -981,16 +981,19 @@ public:
     const String getApplicationVersion() override { return APP_VERSION; }
     bool moreThanOneInstanceAllowed() override    { return false; }
 
-    // English, or Lithuanian when chosen (or when the computer is set to Lithuanian).
+    // English, Lithuanian or Russian: the chosen one, or the computer's language.
     static void applyLanguage (PropertiesFile& props)
     {
         auto lang = props.getValue ("cadenzaLanguage", "auto");
         if (lang == "auto")
-            lang = SystemStats::getUserLanguage().startsWithIgnoreCase ("lt") || SystemStats::getDisplayLanguage().startsWithIgnoreCase ("lt") ? "lt" : "en";
-        if (lang == "lt")
+        {
+            auto is = [] (const char* code) { return SystemStats::getUserLanguage().startsWithIgnoreCase (code) || SystemStats::getDisplayLanguage().startsWithIgnoreCase (code); };
+            lang = is ("lt") ? "lt" : (is ("ru") || is ("uk") || is ("be")) ? "ru" : "en";
+        }
+        if (lang == "lt" || lang == "ru")
         {
             int size = 0;
-            if (auto* data = CadenzaSounds::getNamedResource ("lt_txt", size))
+            if (auto* data = CadenzaSounds::getNamedResource (lang == "lt" ? "lt_txt" : "ru_txt", size))
                 LocalisedStrings::setCurrentMappings (new LocalisedStrings (String::fromUTF8 (data, size), false));
         }
     }

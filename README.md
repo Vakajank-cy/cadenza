@@ -59,7 +59,7 @@
 - **Plugins**: load your own **VST3** (and **AU** on macOS) instruments and effects.
 - **Import**: drop WAV, AIFF, FLAC, OGG, MP3 or MIDI files straight onto a track.
 - **Export**: save the whole song, or just the cycle range, as **WAV**, **MP3**, **FLAC** or **OGG**, or export **stems** (every track as its own WAV) for mixing elsewhere.
-- **English and Lithuanian**: change the language in the View menu.
+- **English, Lithuanian and Russian**: change the language in the View menu.
 - **Welcome guide and demo song** the first time you open Cadenza.
 - **Undo and redo** for everything, plus a cycle (loop) range, tempo and time-signature settings, and
   follow-playhead.
